@@ -55,7 +55,7 @@ export const AppSidebar = () => {
     },
     {
       title: "Repository",
-      url: "/repository",
+      url: "/dashboard/repository",
       icon: <GithubIcon />,
     },
     {
