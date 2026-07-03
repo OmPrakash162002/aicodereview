@@ -3,6 +3,7 @@ import prisma from "@/lib/db";
 import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
 import { createWebhook, getRepositories } from "@/module/github/lib/github";
+import { inngest } from "@/inngest/client";
 
 export const fetchRepositories = async (
   page: number = 1,
@@ -58,7 +59,20 @@ export const connectRepository = async (owner: string, repo:string, githubId: nu
 
    //todo: increment repository count for user tracking
 
-   //todo : trigger repository indexing for RAG(fire and rorget)
+   //todo : trigger repository indexing for RAG(fire and rorget) -- complete
+
+   try {
+    await inngest.send({
+      name:"repository.connected",
+      data:{
+        owner,
+        repo,
+        userId:session.user.id
+      }
+    })
+   } catch (error) {
+     console.error("Failed to trigger repository indexing", error);
+   }
 
    return webhook
 }
