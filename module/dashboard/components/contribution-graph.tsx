@@ -31,7 +31,7 @@ const ContributionGraph = () => {
   return (
     <div className='w-full flex flex-col items-center gap-4 p-4'>
   <div className="text-sm text-muted-foreground">
-    <span className="font-semibold text-foreground">{data.totalContributions}</span>
+    <span className="font-semibold text-foreground">{data.totalContributions} </span>
     contributions in the last year
   </div>
 

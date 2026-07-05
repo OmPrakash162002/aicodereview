@@ -4,6 +4,7 @@ import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
 import { createWebhook, getRepositories } from "@/module/github/lib/github";
 import { inngest } from "@/inngest/client";
+import { canConnectRepository, decrementRepositoryCount, incrementRepositoryCount } from "@/module/payment/lib/subscription";
 
 export const fetchRepositories = async (
   page: number = 1,
@@ -41,6 +42,11 @@ export const connectRepository = async (owner: string, repo:string, githubId: nu
    }
 
    //Todo : check if user can connect more repo
+   const canConnect = await canConnectRepository(session.user.id);
+
+   if(!canConnect){
+    throw new Error("Repository limit reached. Please upgrade to Pro for unlimited repositories.");
+   }
 
    const webhook = await createWebhook(owner,repo)
 
@@ -55,9 +61,10 @@ export const connectRepository = async (owner: string, repo:string, githubId: nu
           userId:session.user.id
         }
        })
-   }
+   
 
-   //todo: increment repository count for user tracking
+   // increment repository count for user tracking
+   await incrementRepositoryCount(session.user.id)
 
    //todo : trigger repository indexing for RAG(fire and rorget) -- complete
 
@@ -72,6 +79,8 @@ export const connectRepository = async (owner: string, repo:string, githubId: nu
     })
    } catch (error) {
      console.error("Failed to trigger repository indexing", error);
+   }
+
    }
 
    return webhook
