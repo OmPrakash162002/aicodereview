@@ -1,3 +1,4 @@
+
 # AI Code Review
 
 > An AI-powered code review platform that connects to your GitHub repositories and delivers automated, context-aware pull request reviews using Retrieval-Augmented Generation (RAG).
@@ -93,8 +94,12 @@ POLAR_ACCESS_TOKEN=
 > ⚠️ Never commit real credentials. Use `.env.local` for local development.
 
 ## 📸 Screenshots
+<img width="1904" height="1025" alt="Screenshot 2026-08-08 193613" src="https://github.com/user-attachments/assets/b84c653d-7fc5-4eba-bd35-4d9defd1f1a7" />
+<img width="1901" height="1026" alt="Screenshot 2026-08-08 194103" src="https://github.com/user-attachments/assets/0c3fc665-5adf-423b-bd53-fa48df5990f2" />
+<img width="1904" height="1025" alt="Screenshot 2026-08-08 194122" src="https://github.com/user-attachments/assets/0ed30a71-b285-46c1-b67a-2f93cd3297c5" />
+<img width="1898" height="1027" alt="Screenshot 2026-08-08 194139" src="https://github.com/user-attachments/assets/b5d9ff84-c881-42b5-9793-47338ee0e2cd" />
+<img width="1916" height="1035" alt="Screenshot 2026-08-08 194150" src="https://github.com/user-attachments/assets/d42c5301-3b13-435e-99e4-eec299660483" />
 
-_Add dashboard, repository connection, and review output screenshots here._
 
 ## 🗺️ Roadmap
 
